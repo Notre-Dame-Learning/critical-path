@@ -74,7 +74,9 @@ export function buildPrompts() {
   });
 }
 
-const sentences = (s) => (String(s).match(/[^.!?]+[.!?]+(\s|$)/g) || []).length;
+// Titles like "Dr. Ward" and decimals like "0.5" do not end a sentence.
+export const sentences = (s) => (String(s).replace(/\b(Dr|Mr|Mrs|Ms|Prof|St|vs|e\.g|i\.e)\./g, '$1').replace(/(\d)\.(\d)/g, '$1$2')
+  .match(/[^.!?]+[.!?]+(\s|$)/g) || []).length;
 
 export function score(reviews, replies) {
   const rows = [];
