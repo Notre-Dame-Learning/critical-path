@@ -71,7 +71,7 @@ export function whereText(flaw, planted, baseline, project, world) {
   const p = planted.tasks;
   switch (plant.op) {
     case 'remove_link':
-      return `${name(project, plant.to)} no longer waits for ${name(project, plant.from)}: if the review runs late, the work planned for week ${p[plant.to].start} goes ahead without it`;
+      return `${name(project, plant.to)} no longer waits for ${name(project, plant.from)}: if that runs late, the work planned for week ${p[plant.to].start} goes ahead without it`;
     case 'shift_to_launch':
       return `${list(plant.tasks.map((id) => name(project, id)))} now run up to launch in week ${planted.launchWeek}, with no free week before it`;
     case 'squeeze_reviews': {
@@ -108,7 +108,8 @@ export function spotRound(pick, { flaws, plans, projects, world }) {
   const project = projects.find((p) => p.id === pick.projectId);
   const baseline = plans[project.id];
   const planted = C.plantFlaw(baseline, flaw, project);
-  const sample = { id: pick.eventId, rank: 'Spot the flaw', flaws: [flaw.id], key: { [flaw.id]: { where: whereText(flaw, planted.plan, baseline, project, world), fix: flaw.accepted_fixes[0] } } };
+  const words = C.flawFor(flaw, project); // this project's title and fixes (text_by_project)
+  const sample = { id: pick.eventId, rank: 'Spot the flaw', flaws: [flaw.id], key: { [flaw.id]: { where: whereText(words, planted.plan, baseline, project, world), fix: words.accepted_fixes[0] } } };
   return C.buildRound(sample, byId, baseline, project);
 }
 

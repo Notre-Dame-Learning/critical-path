@@ -519,7 +519,9 @@ export const GRADER_UNAVAILABLE = ['not_granted', 'sampling_disabled', 'not_decl
 //     debriefModel(round, result, args), debriefHtml(m, { progress }), forwardHtml(f, progress),
 //     forwardPlans(fixed) → { written, fixed, same } }; any hook left out keeps the Critique behaviour.
 // round: a round already built (else it is built from sample).
-export function mountCritique(root, { sample, round: given = null, flawFiles, baseline, project, world, deck = { events: [] }, onExit = () => {}, onScored = () => null, forwardOptions = {}, fixMode = 'pick', grader = null, variant = null }) {
+export function mountCritique(root, { sample, round: given = null, flawFiles: files, baseline, project, world, deck = { events: [] }, onExit = () => {}, onScored = () => null, forwardOptions = {}, fixMode = 'pick', grader = null, variant = null }) {
+  // Fix options, debrief cards and the sim effect all read the flaws' words for this project.
+  const flawFiles = C.flawsFor(files, project);
   const byId = flawsById(flawFiles);
   const round = given ?? C.buildRound(sample, byId, baseline, project);
   const v = variant ?? {};

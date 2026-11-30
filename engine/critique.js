@@ -287,13 +287,31 @@ export function flawApplies(flaw, project) {
   return !flaw.projects || flaw.projects.includes(project.id);
 }
 
+// The words a flaw shows on one project: a flaw file's text_by_project[project id] replaces its title,
+// detect signals, sim effect, fixes, explanation or SOP step where the plant there lands on other tasks
+// (QA before the captions on the accessibility sprint, not the shoot before script review).
+export const TEXT_FIELDS = ['title', 'detect_signals', 'sim_effect', 'accepted_fixes', 'partial_fixes', 'explanation', 'sop_ref'];
+export function flawFor(flaw, project) {
+  const words = flaw?.text_by_project?.[project?.id];
+  if (!words) return flaw;
+  const out = { ...flaw };
+  for (const k of TEXT_FIELDS) if (words[k] != null) out[k] = words[k];
+  return out;
+}
+
+// A set of flaw files (an object or a list) with each one's words for `project`, in the same shape.
+export function flawsFor(flawFiles, project) {
+  if (Array.isArray(flawFiles)) return flawFiles.map((f) => flawFor(f, project));
+  return Object.fromEntries(Object.entries(flawFiles ?? {}).map(([k, f]) => [k, flawFor(f, project)]));
+}
+
 // A playable round from a sample (content/critique-samples.json): the flawed plan and the answer key
 // in the shape scoreCritique expects. Flaws are planted in order on the project's baseline.
 export function buildRound(sample, flawsById, baseline, project) {
   let plan = baseline;
   const flaws = [];
   for (const id of sample.flaws) {
-    const flaw = flawsById[id];
+    const flaw = flawFor(flawsById[id], project);
     if (!flaw) throw new Error(`Unknown flaw ${id}`);
     const planted = plantFlaw(plan, flaw, project);
     plan = planted.plan;

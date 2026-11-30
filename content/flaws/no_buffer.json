@@ -31,11 +31,41 @@
   "concept": "Buffer: protect the launch date with slack on the critical path",
   "sop_ref": "PM SOP: Delivery phase; QA and migration finish before the course opens",
   "explanation": "With QA in launch week, any slip of a week misses the first day of term. A week of buffer before launch absorbs the slips every project has.",
-  "plant_by_project": {},
+  "plant_by_project": {
+    "a11y-sprint-ochem": {
+      "op": "shift_to_launch",
+      "anchor": "qa",
+      "tasks": [
+        "qa",
+        "handoff"
+      ]
+    }
+  },
   "projects": [
     "intro-psych-online",
     "ai-ethics-documentary",
-    "rescue-sustainable-business"
+    "rescue-sustainable-business",
+    "global-health-cases",
+    "a11y-sprint-ochem",
+    "teaching-ai-microcourse",
+    "stats-refresh-sprint"
   ],
-  "note": "Planted on the three original projects; the plants name tasks the newer projects do not have."
+  "note": "The accessibility sprint has no embed task, so there the plant moves QA and the report.",
+  "text_by_project": {
+    "a11y-sprint-ochem": {
+      "detect_signals": [
+        "QA ends in launch week",
+        "No free week between the last fixes and launch"
+      ],
+      "sim_effect": "Any slip in the captions or document fixes pushes QA past launch; the course opens with accessibility problems still in it.",
+      "accepted_fixes": [
+        "Pull QA a week earlier so it ends the week before launch",
+        "Plan QA to finish a week before launch and keep launch week for the report only"
+      ],
+      "partial_fixes": [
+        "Ask for a director waiver to launch with QA still open",
+        "Add overtime in launch week"
+      ]
+    }
+  }
 }

@@ -34,7 +34,11 @@
   "projects": [
     "intro-psych-online",
     "ai-ethics-documentary",
-    "rescue-sustainable-business"
+    "rescue-sustainable-business",
+    "global-health-cases",
+    "a11y-sprint-ochem",
+    "teaching-ai-microcourse",
+    "stats-refresh-sprint"
   ],
-  "note": "Planted on the three original projects; the plants name tasks the newer projects do not have."
+  "note": "Plants on every project. On the accessibility sprint the week-2 working session still counts as faculty contact, so only the missing gate fails."
 }

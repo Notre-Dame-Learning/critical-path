@@ -28,7 +28,10 @@
   "plant_by_project": {},
   "projects": [
     "intro-psych-online",
-    "ai-ethics-documentary"
+    "ai-ethics-documentary",
+    "global-health-cases",
+    "teaching-ai-microcourse",
+    "stats-refresh-sprint"
   ],
-  "note": "Not planted on Rescue: after the re-baseline no one owns 4 critical-path tasks there, so clearing backups breaks nothing."
+  "note": "Not planted on Rescue or the accessibility sprint: no one owns 4 critical-path tasks there, so clearing backups breaks nothing."
 }

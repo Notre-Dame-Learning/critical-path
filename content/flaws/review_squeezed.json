@@ -29,7 +29,8 @@
   "projects": [
     "intro-psych-online",
     "ai-ethics-documentary",
-    "rescue-sustainable-business"
+    "rescue-sustainable-business",
+    "global-health-cases"
   ],
-  "note": "Planted on the three original projects; the plants name tasks the newer projects do not have."
+  "note": "Not planted on the sprints: Quality built in asks for a review every 4 weeks from week 3 until QA, and a 4–6 week sprint reaches QA before a gap that long can open."
 }

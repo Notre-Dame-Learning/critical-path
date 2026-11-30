@@ -81,7 +81,12 @@ test('fix options follow the category picked, not what is planted, and one flag 
   assert.deepEqual(real.map((o) => o.grade).sort(), ['accepted', 'none', 'partial']);
   assert.ok(decoy.some((o) => byId.missing_dependency.accepted_fixes.includes(o.text)));
   assert.deepEqual(Q.fixChoices('x', 'y', 'nope', flawFiles), []);
-  const a = { target: 'qa', category: 'buffer', severity: 'high', fix: null };
+  // On the accessibility sprint (as mountCritique localizes them) the options speak of QA and captions.
+  const a11yFiles = C.flawsFor(flawFiles, load('projects/a11y-sprint-ochem.json'));
+  const a11yFix = Q.fixChoices('spot', 'qa', 'dependency', a11yFiles).find((o) => o.grade === 'accepted');
+  assert.match(a11yFix.text, /QA .*caption|caption.*QA/);
+  assert.equal(flawFiles.links.title, 'Shoot before script review', 'the files themselves are untouched');
+  const a ={ target: 'qa', category: 'buffer', severity: 'high', fix: null };
   let flags = Q.setFlag([], a);
   flags = Q.setFlag(flags, { ...a, severity: 'low' });
   assert.equal(flags.length, 1);

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as P from '../engine/plan.js';
-import { plantFlaw, buildRound, flawApplies, validateRound, scoreCritique, CATEGORIES, SEVERITIES } from '../engine/critique.js';
+import { plantFlaw, buildRound, flawApplies, flawFor, validateRound, scoreCritique, CATEGORIES, SEVERITIES, TEXT_FIELDS } from '../engine/critique.js';
 
 const dir = new URL('../content/', import.meta.url);
 const load = (p) => JSON.parse(fs.readFileSync(new URL(p, dir)));
@@ -41,8 +41,37 @@ test('every plant fails exactly its own check on every baseline it applies to, a
     }
     assert.equal(JSON.stringify(base), before);
   }
-  assert.equal(planted, 23); // 8 + 8 + 7 (no single point of failure on Rescue)
+  // 8 each on Intro, the documentary and Global Health; 7 on Rescue (no single point of failure);
+  // 7 on Teaching with AI and the Stats refresh (no squeezed reviews); 6 on the accessibility sprint (neither)
+  assert.equal(planted, 51);
   assert.throws(() => plantFlaw(load('plans/rescue-sustainable-business.json'), flawsById.single_point_of_failure, byProject['rescue-sustainable-business']));
+  assert.throws(() => plantFlaw(load('plans/a11y-sprint-ochem.json'), flawsById.review_squeezed, byProject['a11y-sprint-ochem']));
+});
+
+test('a flaw whose plant lands on other tasks carries words for that project, and they read like the plant', () => {
+  for (const f of flaws) {
+    for (const [pid, words] of Object.entries(f.text_by_project ?? {})) {
+      const project = byProject[pid];
+      assert.ok(project && flawApplies(f, project), `${f.id}: ${pid}`);
+      for (const k of Object.keys(words)) assert.ok(TEXT_FIELDS.includes(k), `${f.id} ${pid}: ${k}`);
+      const local = flawFor(f, project);
+      assert.ok(local.accepted_fixes.length >= 2 && local.partial_fixes.length >= 2, `${f.id} ${pid}`);
+      // A plant moved off the default tasks gets its own title, unless the title names no task.
+      const plant = f.plant_by_project?.[pid];
+      if (plant && f.id !== 'no_buffer') assert.notEqual(local.title, f.title, `${f.id} ${pid} needs its own title`);
+    }
+    // Every plant that names a task other than the default's has words for its project.
+    for (const pid of Object.keys(f.plant_by_project ?? {})) {
+      const tasksOf = (p) => [p.task, p.with, p.from, p.to, p.anchor, ...(p.tasks ?? [])].filter(Boolean).sort().join();
+      if (tasksOf(f.plant_by_project[pid]) !== tasksOf(f.plant) && f.id !== 'no_buffer' && pid !== 'rescue-sustainable-business') assert.ok(f.text_by_project?.[pid]?.title, `${f.id} ${pid}`);
+    }
+  }
+  const qaFirst = buildRound({ id: 't', rank: 'Coordinator', flaws: ['missing_dependency'], key: {} }, flawsById, load('plans/a11y-sprint-ochem.json'), byProject['a11y-sprint-ochem']);
+  assert.equal(qaFirst.flaws[0].title, 'QA before the captions are done');
+  assert.deepEqual(qaFirst.flaws[0].targets, ['qa', 'captions', 'link:captions>qa']);
+  // Untouched elsewhere: Intro keeps the file's own words, and the file itself is unchanged.
+  assert.equal(flawFor(flawsById.missing_dependency, byProject['intro-psych-online']), flawsById.missing_dependency);
+  assert.equal(flawsById.missing_dependency.title, 'Shoot before script review');
 });
 
 test('sample rounds: Coordinator 2, PM 3, Senior PM 4 flaws; each fails exactly its planted checks with no shared targets', () => {

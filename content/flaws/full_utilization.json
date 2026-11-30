@@ -33,12 +33,110 @@
       "task": "post",
       "weeks": 2,
       "start": 12
+    },
+    "global-health-cases": {
+      "op": "compress",
+      "task": "animations",
+      "weeks": 2
+    },
+    "a11y-sprint-ochem": {
+      "op": "compress",
+      "task": "captions",
+      "weeks": 2
+    },
+    "teaching-ai-microcourse": {
+      "op": "compress",
+      "task": "post",
+      "weeks": 1
+    },
+    "stats-refresh-sprint": {
+      "op": "compress",
+      "task": "quizbank",
+      "weeks": 1,
+      "start": 4
     }
   },
-  "note": "On Rescue, post already has two weeks of overtime (11-12), so the plant moves post to weeks 12-13 where only one week has overtime. Planted on the three original projects; the plants name tasks the newer projects do not have.",
+  "note": "On Rescue, post already has two weeks of overtime (11-12), so the plant moves post to weeks 12-13 where only one week has overtime. The four newer projects squeeze a task of their own (text_by_project words it for each).",
   "projects": [
     "intro-psych-online",
     "ai-ethics-documentary",
-    "rescue-sustainable-business"
-  ]
+    "rescue-sustainable-business",
+    "global-health-cases",
+    "a11y-sprint-ochem",
+    "teaching-ai-microcourse",
+    "stats-refresh-sprint"
+  ],
+  "text_by_project": {
+    "global-health-cases": {
+      "title": "Case illustrations crammed into two weeks",
+      "detect_signals": [
+        "Case illustrations are planned in two weeks",
+        "Sam's load goes over 100% in those weeks"
+      ],
+      "sim_effect": "The plan assumes more hours than Sam has; the illustrations slip, and the student pilot and the embed wait for them.",
+      "accepted_fixes": [
+        "Give the illustrations their four weeks back",
+        "Spread the illustrations over four weeks and pilot the first cases with sketches"
+      ],
+      "partial_fixes": [
+        "Ask Sam for overtime in those weeks",
+        "Move the student pilot a week later"
+      ],
+      "explanation": "A plan that needs more hours than a person has will slip, and overtime adds mistakes. Planning Sam below full load leaves room for the faculty's accuracy checks on every illustration.",
+      "sop_ref": "Media SOP: 2M Design Frame, 5M Animations"
+    },
+    "a11y-sprint-ochem": {
+      "title": "Caption fixes squeezed into two weeks",
+      "detect_signals": [
+        "Correcting captions on 24 videos is planned in two weeks",
+        "Perrick's load goes over 100% in those weeks"
+      ],
+      "sim_effect": "The plan assumes more hours than Perrick has; the captions slip into QA week and QA waits for them.",
+      "accepted_fixes": [
+        "Give the caption fixes their three weeks back",
+        "Spread the captions over three weeks and have QA check the finished videos first"
+      ],
+      "partial_fixes": [
+        "Ask Perrick for overtime in those weeks",
+        "Let QA start on the videos captioned so far"
+      ],
+      "explanation": "A plan that needs more hours than a person has will slip, and overtime adds mistakes. Caption correction is steady, careful work; planning it below full load leaves room for the fixes QA finds.",
+      "sop_ref": "Media SOP: accessibility"
+    },
+    "teaching-ai-microcourse": {
+      "title": "Video editing crammed into one week",
+      "detect_signals": [
+        "Editing and captioning three videos is planned in one week",
+        "Perrick's load goes over 100% that week"
+      ],
+      "sim_effect": "The plan assumes more hours than Perrick has; editing slips, and distribution and the embed move with it.",
+      "accepted_fixes": [
+        "Give editing its two weeks back",
+        "Spread editing over two weeks and start the course build in parallel"
+      ],
+      "partial_fixes": [
+        "Ask Perrick for overtime that week",
+        "Move distribution a week later"
+      ],
+      "explanation": "A plan that needs more hours than a person has will slip, and overtime adds mistakes. Planning below full load leaves room for the review round every edit needs."
+    },
+    "stats-refresh-sprint": {
+      "title": "Quiz bank rebuild squeezed into one week",
+      "detect_signals": [
+        "The quiz bank rebuild starts a week late and is planned in one week",
+        "Li's load goes over 100% in weeks 4–5"
+      ],
+      "sim_effect": "The plan assumes more hours than Li has; the quiz bank slips, and the embed and QA wait for it.",
+      "accepted_fixes": [
+        "Give the quiz bank its two weeks back, starting in week 3",
+        "Start the quiz bank in week 3 and spread it over two weeks, alongside the template migration"
+      ],
+      "partial_fixes": [
+        "Ask Li for overtime in those weeks",
+        "Move the embed a week later"
+      ],
+      "explanation": "A plan that needs more hours than a person has will slip, and overtime adds mistakes. A quiz bank checked against a new edition always turns up questions to rewrite; planning below full load leaves room for them.",
+      "sop_ref": "LD SOP: assessment plan"
+    }
+  }
 }

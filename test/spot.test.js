@@ -34,16 +34,17 @@ const seenTrack = (track, xpLow = 0) => ({
 test('candidates: flaws feed their own track and open by rank; every pair plants one flaw that fails exactly its check', () => {
   const coord = P.newProfile();
   assert.deepEqual(ids(Sp.spotCandidates(coord, { track: 'planning', flaws, projects, plans })),
-    ['ai-ethics-documentary', 'intro-psych-online', 'rescue-sustainable-business'].flatMap((p) => [`spot:${p}:missing_dependency`, `spot:${p}:review_squeezed`]).sort());
-  assert.equal(Sp.spotCandidates(coord, { track: 'risk', flaws, projects, plans }).length, 3);
+    [...projects.map((p) => `spot:${p.id}:missing_dependency`),
+      ...['ai-ethics-documentary', 'global-health-cases', 'intro-psych-online', 'rescue-sustainable-business'].map((p) => `spot:${p}:review_squeezed`)].sort());
+  assert.equal(Sp.spotCandidates(coord, { track: 'risk', flaws, projects, plans }).length, 7, 'every project');
   assert.equal(Sp.spotCandidates(coord, { track: 'capacity', flaws, projects, plans }).length, 0, 'the overload flaw opens at PM');
   assert.equal(Sp.spotCandidates(coord, { track: 'stakeholders', flaws, projects, plans }).length, 0, 'not a spot track');
   // Higher ranks open the PM and Senior PM flaws (rank comes from the profile).
   assert.equal(P.rankOf(pmProfile).id, 'pm');
   assert.equal(P.rankOf(seniorProfile).id, 'senior');
-  assert.equal(Sp.spotCandidates(pmProfile, { track: 'capacity', flaws, projects, plans }).length, 3);
-  assert.equal(Sp.spotCandidates(pmProfile, { track: 'planning', flaws, projects, plans }).length, 6);
-  assert.equal(Sp.spotCandidates(seniorProfile, { track: 'planning', flaws, projects, plans }).length, 9, 'unrealistic parallel work opens at Senior PM');
+  assert.equal(Sp.spotCandidates(pmProfile, { track: 'capacity', flaws, projects, plans }).length, 7);
+  assert.equal(Sp.spotCandidates(pmProfile, { track: 'planning', flaws, projects, plans }).length, 11);
+  assert.equal(Sp.spotCandidates(seniorProfile, { track: 'planning', flaws, projects, plans }).length, 18, 'unrealistic parallel work opens at Senior PM');
 
   for (const project of projects) {
     for (const f of Object.values(flaws).filter((x) => C.flawApplies(x, project))) {
@@ -54,11 +55,16 @@ test('candidates: flaws feed their own track and open by rank; every pair plants
       const failing = Plan.runChecks(round.plan, project, world).filter((c) => c.status === 'fail').map((c) => c.id);
       assert.deepEqual(failing, [f.check], `${project.id} ${f.id}`);
       assert.ok(round.flaws[0].where.length > 20 && !/undefined|NaN/.test(round.flaws[0].where), `${project.id} ${f.id}: ${round.flaws[0].where}`);
-      assert.equal(round.flaws[0].bestFix, f.accepted_fixes[0]);
+      assert.equal(round.flaws[0].bestFix, C.flawFor(f, project).accepted_fixes[0]);
     }
   }
   assert.match(Sp.spotRound(spot('intro-psych-online', 'missing_dependency'), { flaws, plans, projects, world }).flaws[0].where, /^Production days in studio no longer waits for Script review/);
   assert.match(Sp.spotRound(spot('rescue-sustainable-business', 'unrealistic_parallel'), { flaws, plans, projects, world }).flaws[0].where, /Master site build in Canvas is planned from week 6/);
+  // On a project whose plant lands on other tasks, the round carries that project's words.
+  const a11y = Sp.spotRound(spot('a11y-sprint-ochem', 'missing_dependency'), { flaws, plans, projects, world }).flaws[0];
+  assert.equal(a11y.title, 'QA before the captions are done');
+  assert.match(a11y.where, /^Accessibility QA pass no longer waits for Correct captions/);
+  assert.equal(a11y.bestFix, 'Restore the link: QA waits for the caption fixes');
 });
 
 test('the Daily Mission offers a spot once the track\'s situations are seen, rotates spots, and needs the flaw library', () => {

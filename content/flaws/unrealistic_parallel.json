@@ -16,6 +16,21 @@
       "op": "overlap",
       "task": "mastersite",
       "with": "content"
+    },
+    "a11y-sprint-ochem": {
+      "op": "overlap",
+      "task": "facultyreview",
+      "with": "alttext"
+    },
+    "teaching-ai-microcourse": {
+      "op": "overlap",
+      "task": "mastersite",
+      "with": "content"
+    },
+    "stats-refresh-sprint": {
+      "op": "overlap",
+      "task": "quizbank",
+      "with": "content"
     }
   },
   "detect_signals": [
@@ -37,7 +52,25 @@
   "projects": [
     "intro-psych-online",
     "ai-ethics-documentary",
-    "rescue-sustainable-business"
+    "rescue-sustainable-business",
+    "global-health-cases",
+    "a11y-sprint-ochem",
+    "teaching-ai-microcourse",
+    "stats-refresh-sprint"
   ],
-  "note": "Planted on the three original projects; the plants name tasks the newer projects do not have."
+  "note": "Scripts and course map on Intro, the documentary and Global Health; on the sprints, whose scripts already follow the course map closely, and on Rescue, another task starts before its input (text_by_project names it).",
+  "text_by_project": {
+    "rescue-sustainable-business": {
+      "title": "Master site build starts before the content is done"
+    },
+    "a11y-sprint-ochem": {
+      "title": "Faculty review starts before the descriptions are written"
+    },
+    "teaching-ai-microcourse": {
+      "title": "Course build starts before the activity is written"
+    },
+    "stats-refresh-sprint": {
+      "title": "Quiz bank rebuild starts before the faculty's updates are in"
+    }
+  }
 }

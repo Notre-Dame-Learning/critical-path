@@ -27,11 +27,41 @@
   "concept": "Dependencies: work that consumes an approval must wait for it",
   "sop_ref": "Media SOP 3M: scripts are reviewed and finalized before production days",
   "explanation": "Filming scripts that haven't been reviewed means reshoots once the review changes them. The link keeps the shoot behind the review, and if the dates then clash, move the shoot, not the review.",
-  "plant_by_project": {},
+  "plant_by_project": {
+    "a11y-sprint-ochem": {
+      "op": "remove_link",
+      "from": "captions",
+      "to": "qa"
+    }
+  },
   "projects": [
     "intro-psych-online",
     "ai-ethics-documentary",
-    "rescue-sustainable-business"
+    "rescue-sustainable-business",
+    "global-health-cases",
+    "a11y-sprint-ochem",
+    "teaching-ai-microcourse",
+    "stats-refresh-sprint"
   ],
-  "note": "Planted on the three original projects; the plants name tasks the newer projects do not have."
+  "note": "The accessibility sprint has no shoot, so there the plant removes QA's link to the caption fixes.",
+  "text_by_project": {
+    "a11y-sprint-ochem": {
+      "title": "QA before the captions are done",
+      "detect_signals": [
+        "The accessibility QA pass lists no link to the caption fixes",
+        "Nothing stops QA from starting while captions are still being corrected"
+      ],
+      "sim_effect": "QA can start as soon as it is placed; if it starts before the captions are finished, its checks become hidden rework, and the recheck waits for the finished captions.",
+      "accepted_fixes": [
+        "Restore the link: QA waits for the caption fixes",
+        "Make QA depend on the finished captions and move QA if the dates clash"
+      ],
+      "partial_fixes": [
+        "Add a note to check the captions in QA",
+        "Ask Perrick to say when the captions are done"
+      ],
+      "explanation": "A QA pass on captions still being corrected checks work that will change. The link keeps QA behind the captions; if the dates then clash, move QA, not the captions.",
+      "sop_ref": "Media SOP: accessibility; LD SOP: QA"
+    }
+  }
 }
