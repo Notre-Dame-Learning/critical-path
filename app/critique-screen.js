@@ -52,6 +52,12 @@ export function roundChoices(samples, rankId = 'coordinator') {
     .map((r) => ({ id: r.id, rank: r.rank, project: r.project, flaws: r.flaws.length, yours: r.rank === mine }));
 }
 
+// The rounds for one project; a project with none falls back to the first project that has some.
+export function projectRounds(choices, projectId) {
+  const here = choices.filter((r) => r.project === projectId);
+  return here.length ? here : choices.filter((r) => r.project === choices[0]?.project);
+}
+
 export const flawsById = (flawFiles) => Object.fromEntries(Object.values(flawFiles ?? {}).map((f) => [f.id, f]));
 
 // ---------- names ----------

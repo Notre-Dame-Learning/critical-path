@@ -16,7 +16,7 @@ import { loadProfile, saveProfile, xpPanelHtml, profileHtml } from './profile-vi
 import * as I from '../engine/impact.js';
 import * as G from '../engine/debrief-gm.js';
 import { mountPlanEditor } from './plan-screen.js';
-import { mountCritique, roundChoices } from './critique-screen.js';
+import { mountCritique, roundChoices, projectRounds } from './critique-screen.js';
 import { CHECKS as PLAN_CHECKS } from '../engine/plan.js';
 import { todaysPick, missionCardHtml, mountMission, recordResult, localDate } from './mission-screen.js';
 
@@ -240,10 +240,13 @@ function renderProjects() {
   $('critique-entry').innerHTML = critiqueEntryHtml(open);
 }
 
-// Critique the Plan: the sample rounds (all on Intro to Psychology for now), easiest first, yours marked.
+// Critique the Plan: the three sample rounds for the chosen project, easiest first, yours marked.
 function critiqueEntryHtml(open) {
-  const rounds = roundChoices(content.critique, P.rankOf(loadProfile(localStore()) ?? P.newProfile()).id)
-    .filter((r) => content.plans?.[r.project] && content.projects.some((p) => p.id === r.project));
+  const rounds = projectRounds(
+    roundChoices(content.critique, P.rankOf(loadProfile(localStore()) ?? P.newProfile()).id)
+      .filter((r) => content.plans?.[r.project] && content.projects.some((p) => p.id === r.project)),
+    selectedProject,
+  );
   if (!rounds.length) return '';
   if (!open.plan.includes('critique')) return '<small class="muted">Critique the Plan unlocks at Senior PM.</small>';
   const title = content.projects.find((p) => p.id === rounds[0].project)?.title ?? '';

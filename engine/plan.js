@@ -240,7 +240,7 @@ export function runChecks(plan, project, world) {
   const from = Math.max(3, join);
   const gaps = gapWeeks(reviewWeeks.filter((w) => w >= join && w < qaStart), from, qaStart - 1, REVIEW_EVERY);
   out.push(gaps.length
-    ? res('quality', 'fail', `No internal review in weeks ${fmtRanges(gaps)}; review at least every ${REVIEW_EVERY} weeks before QA`, { weeks: gaps.flat() })
+    ? res('quality', 'fail', `No internal review in ${inWeeks(gaps)}; review at least every ${REVIEW_EVERY} weeks before QA`, { weeks: gaps.flat() })
     : res('quality', 'pass', `Internal reviews at least every ${REVIEW_EVERY} weeks before QA`));
 
   // Load: likely hours fit usable hours over every stretch of weeks. Warn over 85%, fail over 100%.
@@ -250,10 +250,11 @@ export function runChecks(plan, project, world) {
   const label = who === 'faculty' ? 'the faculty partner' : nameOf(project, world, who);
   const loadExtra = { tasks: peak.tasks, weeks: peak.from ? range(peak.from, peak.to) : [], who, share: peak.share };
   const pct = Math.round(peak.share * 100);
+  const when = peak.from === peak.to ? `week ${peak.from}` : `weeks ${peak.from}–${peak.to}`;
   out.push(peak.share > LOAD_FAIL + 1e-9
-    ? res('load', 'fail', `${label} is at ${pct}% in weeks ${peak.from}–${peak.to}`, loadExtra)
+    ? res('load', 'fail', `${label} is at ${pct}% in ${when}`, loadExtra)
     : peak.share > LOAD_WARN + 1e-9
-      ? res('load', 'warn', `${label} peaks at ${pct}% in weeks ${peak.from}–${peak.to} (over 85%, under 100%)`, loadExtra)
+      ? res('load', 'warn', `${label} peaks at ${pct}% in ${when} (over 85%, under 100%)`, loadExtra)
       : res('load', 'pass', `Everyone stays at or under 85% (peak ${pct}%)`, loadExtra));
 
   // Backup: anyone owning 4+ critical-path tasks names a backup on one of them.
@@ -293,7 +294,7 @@ export function runChecks(plan, project, world) {
   const contact = stakeholderParts(plan, project);
   out.push(contact.contactOk && contact.gateOk
     ? res('stakeholders', 'pass', `Faculty contact at least every ${CONTACT_EVERY} weeks; director gate in week ${plan.gate}`)
-    : res('stakeholders', 'fail', [!contact.contactOk && `No faculty contact in weeks ${fmtRanges(contact.gaps)}`, !contact.gateOk && (plan.gate == null ? 'No director gate' : `The director gate (week ${plan.gate}) comes after QA starts`)].filter(Boolean).join('; '), { weeks: contact.gaps.flat() }));
+    : res('stakeholders', 'fail', [!contact.contactOk && `No faculty contact in ${inWeeks(contact.gaps)}`, !contact.gateOk && (plan.gate == null ? 'No director gate' : `The director gate (week ${plan.gate}) comes after QA starts`)].filter(Boolean).join('; '), { weeks: contact.gaps.flat() }));
   return out;
 }
 
@@ -321,6 +322,8 @@ function gapWeeks(hits, from, to, every) {
 }
 
 const fmtRanges = (gaps) => gaps.map(([a, b]) => (a === b ? `${a}` : `${a}–${b}`)).join(', ');
+// "week 3" for one single week, "weeks 3–5" or "weeks 1–2, 6" otherwise.
+const inWeeks = (gaps) => (gaps.length === 1 && gaps[0][0] === gaps[0][1] ? 'week ' : 'weeks ') + fmtRanges(gaps);
 const nameOf = (project, world, role) => world.people.find((p) => p.id === project.team[role])?.short ?? role;
 
 // ---------- playing a plan on the engine ----------

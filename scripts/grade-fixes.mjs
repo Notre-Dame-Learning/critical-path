@@ -18,7 +18,7 @@ const project = load('projects/intro-psych-online.json');
 const baseline = load('plans/intro-psych-online.json');
 const flawFiles = Object.fromEntries(P.CHECKS.map((c) => [c.id, load(`flaws/${c.flaw}.json`)]));
 const byId = Q.flawsById(flawFiles);
-const roundOf = Object.fromEntries(load('critique-samples.json').rounds.map((s) => [s.id, C.buildRound(s, byId, baseline, project)]));
+const roundOf = Object.fromEntries(load('critique-samples.json').rounds.filter((s) => s.project === project.id).map((s) => [s.id, C.buildRound(s, byId, baseline, project)]));
 
 // [flaw, expected grade, the fix as a player might write it]
 export const REVIEWS = [

@@ -18,7 +18,7 @@ const base = load('plans/intro-psych-online.json');
 const flawFiles = Object.fromEntries(P.CHECKS.map((c) => [c.id, load(`flaws/${c.flaw}.json`)]));
 const byId = Q.flawsById(flawFiles);
 const samples = load('critique-samples.json');
-const rounds = samples.rounds.map((s) => C.buildRound(s, byId, base, intro));
+const rounds = samples.rounds.filter((s) => s.project === intro.id).map((s) => C.buildRound(s, byId, base, intro));
 const ctx = { world, project: intro, deck };
 
 // The flag a careful reviewer places for a flaw: its first target (a person for load or backup), its
@@ -40,7 +40,7 @@ function manualSchedule() {
 }
 
 test('rounds are offered easiest first, with the one for your rank marked', () => {
-  const r = Q.roundChoices(samples, 'pm');
+  const r = Q.roundChoices(samples, 'pm').filter((x) => x.project === intro.id);
   assert.deepEqual(r.map((x) => x.rank), ['Coordinator', 'PM', 'Senior PM']);
   assert.deepEqual(r.map((x) => x.yours), [false, true, false]);
   assert.equal(Q.roundChoices(samples, 'director').at(-1).yours, true);
@@ -198,4 +198,16 @@ test('Critique XP: score ÷ 10 on the flaws\' tracks, best-of per round, and the
 test('the bundle carries the Critique rounds', () => {
   const content = bundleContent(root);
   assert.deepEqual(content.critique.rounds.map((r) => r.id), samples.rounds.map((r) => r.id));
+});
+
+test('the start screen offers the chosen project\'s three rounds, and falls back to the first project with rounds', () => {
+  const choices = Q.roundChoices(samples, 'pm');
+  for (const id of new Set(samples.rounds.map((r) => r.project))) {
+    const here = Q.projectRounds(choices, id);
+    assert.deepEqual(here.map((r) => r.rank), ['Coordinator', 'PM', 'Senior PM'], id);
+    assert.ok(here.every((r) => r.project === id), id);
+    assert.deepEqual(here.filter((r) => r.yours).map((r) => r.rank), ['PM'], id);
+  }
+  assert.ok(Q.projectRounds(choices, 'no-such-project').every((r) => r.project === 'intro-psych-online'));
+  assert.deepEqual(Q.projectRounds([], 'intro-psych-online'), []);
 });

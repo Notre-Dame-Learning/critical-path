@@ -74,23 +74,45 @@ test('a flaw whose plant lands on other tasks carries words for that project, an
   assert.equal(flawsById.missing_dependency.title, 'Shoot before script review');
 });
 
-test('sample rounds: Coordinator 2, PM 3, Senior PM 4 flaws; each fails exactly its planted checks with no shared targets', () => {
-  assert.deepEqual(samples.map((s) => [s.rank, s.flaws.length]), [['Coordinator', 2], ['PM', 3], ['Senior PM', 4]]);
+test('sample rounds: three per project (Coordinator 2, PM 3, Senior PM 4 flaws); each fails exactly its planted checks with no shared targets', () => {
+  assert.equal(new Set(samples.map((s) => s.id)).size, samples.length, 'round ids are unique');
+  for (const project of projects) {
+    const mine = samples.filter((s) => s.project === project.id);
+    assert.deepEqual(mine.map((s) => [s.rank, s.flaws.length]), [['Coordinator', 2], ['PM', 3], ['Senior PM', 4]], project.id);
+  }
+  assert.equal(samples.length, projects.length * 3);
   for (const s of samples) {
     const project = byProject[s.project];
-    const round = buildRound(s, flawsById, load(`plans/${project.id}.json`), project);
+    const base = load(`plans/${project.id}.json`);
+    const round = buildRound(s, flawsById, base, project);
     assert.deepEqual(validateRound(round), [], s.id);
+    assert.deepEqual(P.blockers(round.plan, project), [], `${s.id} blockers`);
     assert.deepEqual(failing(round.plan, project).sort(), round.flaws.map((f) => f.check).sort(), s.id);
     for (const f of round.flaws) assert.ok(P.CHECKS.find((c) => c.id === f.check), f.id);
     for (const f of s.flaws) {
+      assert.ok(flawApplies(flawsById[f], project), `${s.id}: ${f} doesn't plant on ${project.id}`);
       assert.ok(flawsById[f].min_rank === 'Coordinator' || ['PM', 'Senior PM'].indexOf(s.rank) >= ['PM', 'Senior PM'].indexOf(flawsById[f].min_rank), `${s.id}: ${f} is above rank`);
       assert.ok(s.key[f]?.where && s.key[f]?.fix, `${s.id}: answer key for ${f}`);
+    }
+    assert.deepEqual(Object.keys(s.key).sort(), [...s.flaws].sort(), `${s.id}: a key entry per flaw and no others`);
+    // Decoys sit on things a player can flag on this project, and say why they are fine.
+    assert.ok(s.decoys.length >= 2, `${s.id}: decoys`);
+    const roles = new Set(project.tasks.map((t) => t.owner));
+    for (const d of s.decoys) {
+      assert.ok(d.why.length > 20, `${s.id}: decoy why`);
+      for (const t of d.targets) {
+        const [kind, rest] = t.includes(':') ? [t.slice(0, t.indexOf(':')), t.slice(t.indexOf(':') + 1)] : ['task', t];
+        if (kind === 'task') assert.ok(project.tasks.some((x) => x.id === t) || t === 'gate', `${s.id}: decoy ${t}`);
+        else if (kind === 'load' || kind === 'backup') assert.ok(roles.has(rest), `${s.id}: decoy ${t}`);
+        else if (kind === 'risk') assert.ok(base.risks.some((r) => r.id === rest), `${s.id}: decoy ${t}`);
+        else assert.fail(`${s.id}: decoy target ${t}`);
+      }
     }
   }
 });
 
 test('a perfect review of a planted round scores 100 and the flawed plan does worse on the engine', () => {
-  const s = samples.find((x) => x.rank === 'Coordinator');
+  const s = samples.find((x) => x.rank === 'Coordinator' && x.project === 'intro-psych-online');
   const project = byProject[s.project];
   const base = load(`plans/${project.id}.json`);
   const round = buildRound(s, flawsById, base, project);

@@ -17,7 +17,7 @@ const base = load('plans/intro-psych-online.json');
 const flawFiles = Object.fromEntries(P.CHECKS.map((c) => [c.id, load(`flaws/${c.flaw}.json`)]));
 const byId = Q.flawsById(flawFiles);
 const samples = load('critique-samples.json');
-const rounds = samples.rounds.map((s) => C.buildRound(s, byId, base, intro));
+const rounds = samples.rounds.filter((s) => s.project === intro.id).map((s) => C.buildRound(s, byId, base, intro));
 
 // A careful reviewer's flag with a written fix (the flaw's first accepted fix, reworded a little).
 function writtenFlag(flaw, written = `I would ${flaw.accepted_fixes[0].toLowerCase()}.`) {
