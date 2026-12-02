@@ -43,11 +43,12 @@ engine/    simulation rules (sim.js), seeded random numbers (rng.js), Story pace
            Build the Plan checks, odds and scoring (plan.js), Critique the Plan scoring, planting and play-forward (critique.js),
            Monte Carlo odds by policy (montecarlo.js), Daily Mission (mission.js), Estimate drill (estimate.js), Spot the flaw (spot.js), skill tracks (tracks.js),
            progression: XP, ranks, achievements and profile codes (progression.js),
-           the AI end-of-run debrief: replay and ranked moves (impact.js), packet, prompt and checks (debrief-gm.js)
+           the AI end-of-run debrief: replay and ranked moves (impact.js), packet, prompt and checks (debrief-gm.js),
+           the answer audit: does each situation's best answer play at least as well as the others (audit.js)
 content/   world.json (people), projects/, scenarios/, plans/ (Build the Plan baselines), flaws/ and critique-samples.json (Critique the Plan)  — plain JSON, edit freely
 app/       the browser game (no build step); plan-edit.js, plan-layout.js, plan-screen.js, plan-risks.js, plan-odds.js and plan-submit.js are the Build the Plan editor; critique-screen.js is Critique the Plan; mission-screen.js is the Daily Mission, estimate-screen.js its Estimate drill and spot-screen.js its Spot the flaw
 test/      engine tests: npm test
-scripts/   bundle.mjs, talks.mjs (npm run talks: what talking it through is worth), missions.mjs (npm run missions: Daily Mission staging report), odds.mjs (npm run odds: on-time odds by project and policy), plans.mjs (npm run plans: baseline checks and odds; -- --write rebuilds them), grade-testset.mjs (hard-mode grading test set), pending.mjs (upload queue)
+scripts/   bundle.mjs, talks.mjs (npm run talks: what talking it through is worth), missions.mjs (npm run missions: Daily Mission staging report), audit.mjs (npm run audit: every answer of every situation played forward on every project; flags a lower-credit answer that launches on time 5+ points more often than the best, 10+ for an escalation, and answer effects a project skips), odds.mjs (npm run odds: on-time odds by project and policy), plans.mjs (npm run plans: baseline checks and odds; -- --write rebuilds them), grade-testset.mjs (hard-mode grading test set), pending.mjs (upload queue)
 docs/      build notes
 ```
 

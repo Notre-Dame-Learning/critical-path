@@ -496,7 +496,7 @@
             {
               "type": "capacity",
               "who": "ld",
-              "value": -2,
+              "value": -1,
               "weeks": 2
             }
           ],
@@ -533,6 +533,11 @@
             {
               "type": "trust",
               "value": -8
+            },
+            {
+              "type": "responsiveness",
+              "value": -0.15,
+              "weeks": 2
             }
           ],
           "outcome": "{Fsub} goes quiet.",
@@ -553,6 +558,17 @@
               "type": "addEffort",
               "task": "content",
               "value": -2
+            },
+            {
+              "type": "capacity",
+              "who": "ld",
+              "value": -1,
+              "weeks": 1
+            },
+            {
+              "type": "responsiveness",
+              "value": -0.05,
+              "weeks": 1
             }
           ],
           "outcome": "{sup} approves. The new schedule helps, a few days later than it could have.",
@@ -711,9 +727,8 @@
           "label": "Ask what {fsub} wants students to learn from it, then have {ld} propose a way to meet that goal directly in Canvas.",
           "effects": [
             {
-              "type": "addEffort",
-              "task": "mastersite",
-              "value": 2
+              "type": "trust",
+              "value": 3
             }
           ],
           "outcome": "{ld} designs a scenario-based activity in Canvas. {faculty} likes it, and nothing new goes into scope.",
@@ -736,6 +751,11 @@
               "value": 14
             },
             {
+              "type": "addEffort",
+              "task": "mastersite",
+              "value": 4
+            },
+            {
               "type": "morale",
               "who": "gd",
               "value": -10
@@ -754,6 +774,11 @@
             {
               "type": "trust",
               "value": -6
+            },
+            {
+              "type": "responsiveness",
+              "value": -0.1,
+              "weeks": 2
             }
           ],
           "outcome": "Correct, but {fsub} feels shut down.",
@@ -780,7 +805,14 @@
           "credit": 0.5,
           "reaction": "neutral",
           "label": "Ask {sup} whether ODL can take on the extra work.",
-          "effects": [],
+          "effects": [
+            {
+              "type": "capacity",
+              "who": "ld",
+              "value": -1,
+              "weeks": 1
+            }
+          ],
           "outcome": "{sup} asks whether you explored an in-scope option first.",
           "why": "Explore in-scope options before asking for more resources."
         }
@@ -820,7 +852,7 @@
             {
               "type": "capacity",
               "who": "mp",
-              "value": -4,
+              "value": -3,
               "weeks": 2
             },
             {
@@ -864,7 +896,7 @@
             {
               "type": "addHiddenRework",
               "task": "production",
-              "value": 3
+              "value": 5
             }
           ],
           "outcome": "The shoot happens, with a tired crew.",
@@ -880,8 +912,8 @@
             {
               "type": "capacity",
               "who": "mp",
-              "value": -2,
-              "weeks": 1
+              "value": -3,
+              "weeks": 2
             }
           ],
           "outcome": "The other project swaps one day. You still need to block the rest.",
@@ -1008,10 +1040,15 @@
           "label": "Ask the directors whether another producer can take some editing.",
           "effects": [
             {
+              "type": "addEffort",
+              "task": "post",
+              "value": 3
+            },
+            {
               "type": "capacity",
               "who": "mp",
-              "value": 3,
-              "weeks": 2
+              "value": 2,
+              "weeks": 1
             }
           ],
           "outcome": "A second editor helps for two weeks.",
@@ -1360,7 +1397,7 @@
             {
               "type": "addEffort",
               "task": "distribution",
-              "value": 2
+              "value": 1
             }
           ],
           "outcome": "Captions arrive in days, and the checklist catches the remaining videos.",
@@ -1375,8 +1412,13 @@
           "effects": [
             {
               "type": "addHiddenRework",
+              "task": "distribution",
+              "value": 3
+            },
+            {
+              "type": "addHiddenRework",
               "task": "qa",
-              "value": 4
+              "value": 1
             }
           ],
           "outcome": "Fast, but technical terms come out garbled.",
@@ -1415,6 +1457,11 @@
               "type": "morale",
               "who": "ld",
               "value": -5
+            },
+            {
+              "type": "addEffort",
+              "task": "distribution",
+              "value": 1
             }
           ],
           "outcome": "{ld} loses a day doing media work.",
@@ -1779,6 +1826,11 @@
             {
               "type": "trust",
               "value": -5
+            },
+            {
+              "type": "addEffort",
+              "task": "content",
+              "value": 3
             }
           ],
           "outcome": "Clean, but {faculty} has to rework the module.",
@@ -1794,8 +1846,12 @@
             {
               "type": "capacity",
               "who": "ld",
-              "value": -1,
+              "value": -2,
               "weeks": 1
+            },
+            {
+              "type": "trust",
+              "value": -1
             }
           ],
           "outcome": "{sup} points you to the library.",
@@ -1881,6 +1937,11 @@
             {
               "type": "trust",
               "value": -6
+            },
+            {
+              "type": "addEffort",
+              "task": "handoff",
+              "value": 1
             }
           ],
           "outcome": "True, unhelpfully put.",
@@ -2153,7 +2214,17 @@
           "credit": 0.4,
           "reaction": "neutral",
           "label": "Tell {fobj} you'll check with {sup}.",
-          "effects": [],
+          "effects": [
+            {
+              "type": "addEffort",
+              "task": "mastersite",
+              "value": 1
+            },
+            {
+              "type": "trust",
+              "value": -2
+            }
+          ],
           "outcome": "{sup} points back to the charter.",
           "why": "You have the charter; use it first."
         }
@@ -2330,9 +2401,15 @@
               "value": -2
             },
             {
-              "type": "addHiddenRework",
-              "task": "post",
-              "value": 4
+              "type": "addEffort",
+              "task": "animations",
+              "value": 8
+            },
+            {
+              "type": "capacity",
+              "who": "gd",
+              "value": -3,
+              "weeks": 1
             }
           ],
           "outcome": "The director approves nothing until the style changes.",
@@ -2403,9 +2480,14 @@
           "label": "Fix the video {faculty} mentioned.",
           "effects": [
             {
+              "type": "addEffort",
+              "task": "post",
+              "value": 1
+            },
+            {
               "type": "addHiddenRework",
-              "task": "distribution",
-              "value": 3
+              "task": "post",
+              "value": 4
             }
           ],
           "outcome": "The other videos still have the typo.",
@@ -2421,6 +2503,16 @@
             {
               "type": "trust",
               "value": -8
+            },
+            {
+              "type": "addEffort",
+              "task": "post",
+              "value": 2
+            },
+            {
+              "type": "addHiddenRework",
+              "task": "post",
+              "value": 2
             }
           ],
           "outcome": "{faculty} feels it's careless.",
@@ -4257,6 +4349,11 @@
           "label": "Ask {sup} to borrow another designer for a week, with the item count.",
           "effects": [
             {
+              "type": "addEffort",
+              "task": "quizbank",
+              "value": 4
+            },
+            {
               "type": "capacity",
               "who": "ld",
               "value": 3,
@@ -4756,6 +4853,22 @@
             {
               "type": "trust",
               "value": -1
+            },
+            {
+              "type": "addEffort",
+              "task": "mastersite",
+              "value": 1
+            },
+            {
+              "type": "addEffort",
+              "task": "post",
+              "value": 1
+            },
+            {
+              "type": "capacity",
+              "who": "ld",
+              "value": -1,
+              "weeks": 1
             }
           ],
           "outcome": "{sup} reminds you the workshop date won't move and asks for your options.",
@@ -4923,11 +5036,6 @@
               "type": "morale",
               "who": "ld",
               "value": 3
-            },
-            {
-              "type": "addHiddenRework",
-              "task": "mastersite",
-              "value": 1
             }
           ],
           "outcome": "{gd} builds pages from the template, {ld} reviews them, and both go home on time.",
@@ -5227,6 +5335,17 @@
             {
               "type": "trust",
               "value": -1
+            },
+            {
+              "type": "addEffort",
+              "task": "content",
+              "value": 1
+            },
+            {
+              "type": "capacity",
+              "who": "ld",
+              "value": -1,
+              "weeks": 1
             }
           ],
           "outcome": "{sup} asks you to sort them by cost and value first.",

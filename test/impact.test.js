@@ -58,7 +58,8 @@ test('replay to a week stops with that week\'s situation waiting, ready to answe
 });
 
 test('candidates: every answer tested the other way; habits only when the run shows them', () => {
-  const best = played(intro, 'best', 'c1');
+  // Best play asks for overtime twice in about 1 run in 10 (the board says behind), which shows the habit; this seed doesn't.
+  const best = played(intro, 'best', 'c4');
   const cb = I.candidates(best);
   assert.equal(cb.length, best.decisions.length);
   assert.ok(cb.every((c) => c.kind === 'kept'));
