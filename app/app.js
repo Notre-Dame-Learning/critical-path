@@ -38,7 +38,7 @@ let critic = null;
 let missionView = null;
 // Hard mode: the player's written answer for the current situation, and where it is in grading.
 let hard = { eventId: null, text: '', stage: 'write', error: '', allowPick: false };
-// Hard mode, six situations: a conversation with the stakeholder, played by Claude (engine/conversation.js).
+// Hard mode, thirteen situations: a conversation with the stakeholder, played by Claude (engine/conversation.js).
 // stage: opening | player | waiting | judging | error
 let talk = null;
 
@@ -680,7 +680,7 @@ async function submitAnswer() {
 const UNAVAILABLE = ['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'];
 const playerLines = () => (talk?.transcript ?? []).filter((m) => m.from === 'player');
 
-// A conversation runs for the six talkable situations in hard mode while Claude is available,
+// A conversation runs for the thirteen talkable situations in hard mode while Claude is available,
 // unless the player has fallen back to picking the closest option.
 function talkable(ev) {
   if (game.mode !== 'hard' || aiState !== 'ready' || !content.conversations || !content.stakeholders) return null;

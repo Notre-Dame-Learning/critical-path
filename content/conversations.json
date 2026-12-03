@@ -118,7 +118,7 @@
       "talkTo": "director",
       "meter": null,
       "commitTask": "animations",
-      "hidden_concern": "the dean's office complained last term about another course's cartoonish look",
+      "hidden_concern": "had the dean's office complain last term about another course's cartoonish look",
       "facts": [
         "The media director saw {gd}'s rough animations and wants a different visual style",
         "Nobody signed off on the design frames",
@@ -133,6 +133,171 @@
         "escalated_bare": "escalate-plan",
         "unresolved": "push-back",
         "refused": "redo-all"
+      }
+    },
+    {
+      "eventId": "every-choice-branches",
+      "talkTo": "faculty",
+      "meter": "trust",
+      "commitTask": "interactives",
+      "hidden_concern": "was told by a colleague that branching cases are just 'multiple choice with pictures', and wants hers to feel like real fieldwork",
+      "facts": [
+        "The blueprint {faculty} approved has 12 paths across the six cases",
+        "{faculty} now wants every decision to open its own path, about 40 in all",
+        "Each path needs its own feedback text from {faculty}, a build by {ld} and art from {gd}",
+        "The case build is {ld}'s biggest task, and {gd}'s illustrations are already tight",
+        "The course launches in week {launch}"
+      ],
+      "sop_step": "LD SOP: course map and assessment plan; PM SOP: Change of Scope",
+      "player_goal": "Agree with {faculty} which decisions get their own path, tied to what each one teaches, and confirm the path count in writing",
+      "map": {
+        "agreed": "goal-per-decision",
+        "partial": "goal-per-decision",
+        "escalated_options": "ask-sup",
+        "escalated_bare": "ask-sup",
+        "unresolved": "refuse",
+        "refused": "build-all"
+      }
+    },
+    {
+      "eventId": "turn-off-videos",
+      "talkTo": "faculty",
+      "meter": "trust",
+      "commitTask": "captions",
+      "hidden_concern": "heard from his chair last term that the automatic captions garbled the chemical names, and would rather pull the videos than be embarrassed again",
+      "facts": [
+        "The accessibility office asked for captions on the lecture videos for a student accommodation this term",
+        "The course has 24 lecture videos, and {mp} is correcting their captions",
+        "Unpublishing the videos does not meet the accommodation; the office expects the lectures to stay available",
+        "Viewing data shows which videos students watch most",
+        "The accessibility review is in week {launch}"
+      ],
+      "sop_step": "PM SOP: Challenging Faculty",
+      "player_goal": "Keep the videos published and agree with {faculty} which ones get corrected first",
+      "map": {
+        "agreed": "explain-and-prioritize",
+        "partial": "explain-and-prioritize",
+        "escalated_options": "sup-explains",
+        "escalated_bare": "sup-explains",
+        "unresolved": "insist",
+        "refused": "unpublish"
+      }
+    },
+    {
+      "eventId": "alt-text-essays",
+      "talkTo": "faculty",
+      "meter": "trust",
+      "commitTask": "facultyreview",
+      "hidden_concern": "was told by two blind students years ago that the diagrams were what they missed most, and is writing the descriptions for students like them",
+      "facts": [
+        "{faculty} has rewritten the first five diagram descriptions; each is now about 300 words on the reaction's history",
+        "The accessibility guidelines call for short alt text that says what the image shows, with any longer explanation in a linked long description or on the page",
+        "{gd} is writing descriptions for the course's reaction diagrams, and {faculty} reviews them for accuracy",
+        "The accessibility review is in week {launch}"
+      ],
+      "sop_step": "PM SOP: Challenging Faculty; Media SOP: accessibility",
+      "player_goal": "Agree a description pattern that meets the guidelines and gives {faculty}'s teaching notes a home",
+      "map": {
+        "agreed": "short-plus-long",
+        "partial": "short-plus-long",
+        "escalated_options": "sup-explains",
+        "escalated_bare": "sup-explains",
+        "unresolved": "flat-no",
+        "refused": "use-essays"
+      }
+    },
+    {
+      "eventId": "just-use-zoom",
+      "talkTo": "faculty",
+      "meter": "trust",
+      "commitTask": "production",
+      "hidden_concern": "freezes up under the studio lights and the teleprompter, and finds recording alone at home far less stressful",
+      "facts": [
+        "{faculty} wants to record every video alone on Zoom this weekend instead of booking the studio",
+        "ODL lends faculty a microphone kit for recording at home",
+        "Untested home recordings often need days of clean-up by {mp} in post-production",
+        "A short studio session can still be booked before production is due",
+        "The course launches in week {launch}"
+      ],
+      "sop_step": "Media SOP: 3M Production",
+      "player_goal": "Agree how each video gets recorded so it meets ODL's quality bar without wasting {faculty}'s time",
+      "map": {
+        "agreed": "mixed",
+        "partial": "mixed",
+        "escalated_options": "standards",
+        "escalated_bare": "standards",
+        "unresolved": "studio-only",
+        "refused": "zoom-all"
+      }
+    },
+    {
+      "eventId": "policy-not-final",
+      "talkTo": "faculty",
+      "meter": "trust",
+      "commitTask": "content",
+      "hidden_concern": "sits on the committee drafting the guidance and knows only the disclosure section is still being debated, but isn't sure she's allowed to say so",
+      "facts": [
+        "Module 2 is built around the university's draft guidance on generative AI",
+        "The final wording will not be approved until after the workshop",
+        "The workshop date is fixed: the course launches in week {launch}",
+        "The guidance has an official university web page that will carry the final wording"
+      ],
+      "sop_step": "PM SOP: When Things Go Wrong, With Timelines; LD SOP: course map and assessment plan",
+      "player_goal": "Agree how Module 2 can be built now so it stays accurate when the guidance is final",
+      "map": {
+        "agreed": "link-not-quote",
+        "partial": "link-not-quote",
+        "escalated_options": "sup-asks-provost",
+        "escalated_bare": "sup-asks-provost",
+        "unresolved": "quote-draft",
+        "refused": "hold-module"
+      }
+    },
+    {
+      "eventId": "last-term-feedback",
+      "talkTo": "faculty",
+      "meter": "trust",
+      "commitTask": "content",
+      "hidden_concern": "has been asked by the department chair what he is doing about these comments, and needs something concrete to report back",
+      "facts": [
+        "Last term's student comments: confusing quiz feedback, two broken links, a video with the wrong numbers, and a request for weekly live sessions",
+        "The refresh already re-records some videos and moves the course to the new template",
+        "Weekly live sessions are not in the refresh's charter",
+        "{ld} is doing the template migration and the quiz bank",
+        "The term starts in week {launch}"
+      ],
+      "sop_step": "PM SOP: Change of Scope",
+      "player_goal": "Agree with {faculty} which of the comments the refresh fixes, and where the rest go, in writing",
+      "map": {
+        "agreed": "triage",
+        "partial": "triage",
+        "escalated_options": "sup-scope",
+        "escalated_bare": "sup-scope",
+        "unresolved": "out-of-scope",
+        "refused": "yes-to-all"
+      }
+    },
+    {
+      "eventId": "split-the-build",
+      "talkTo": "ld",
+      "meter": "morale",
+      "commitTask": "mastersite",
+      "hidden_concern": "doubts {gd} knows Canvas well and thinks checking and fixing {gd}'s pages would take longer than building them alone",
+      "facts": [
+        "{ld} has about two weeks of course build left and has stayed late several nights",
+        "{gd} has finished the banners and the course template and has free hours",
+        "The module pages follow one template",
+        "The course launches in week {launch}"
+      ],
+      "sop_step": "PM SOP: With Timelines (shifting work between team members)",
+      "player_goal": "Agree with {ld} which pieces {gd} takes and how {ld} checks them, so {ld} stops staying late",
+      "map": {
+        "agreed": "bounded-pieces",
+        "partial": "bounded-pieces",
+        "escalated_options": "ask-for-ld",
+        "escalated_bare": "ask-for-ld",
+        "unresolved": "push-through",
+        "refused": "push-through"
       }
     }
   ]

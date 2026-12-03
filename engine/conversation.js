@@ -50,7 +50,7 @@ export function contextPacket(state, conv, stakeholders) {
       wants: card.wants,
       raises_trust: card.raises_trust,
       lowers_trust: card.lowers_trust,
-      hidden_concern: conv.hidden_concern,
+      hidden_concern: fill(state, conv.hidden_concern),
     },
     supervisor: state.supervisor.name,
     facts: conv.facts.map((f) => fill(state, f)),
@@ -189,9 +189,17 @@ export function meterChange(verdict) {
   return Math.round(base) + (verdict.hidden_concern_revealed ? 3 : 0);
 }
 
+// How many hours a slipped commitment adds: 2-3 on a full project, 1 on a sprint (launch by week 6),
+// where 2-3 hours on any task is most of a week's slack and would make agreeing worse than not.
+export const SPRINT_WEEKS = 6;
+function slipSize(state, rng) {
+  const roll = rng.next();
+  return state.launchWeek <= SPRINT_WEEKS ? 1 : roll < 0.5 ? 2 : 3;
+}
+
 // Resolve the pending situation from a checked verdict. The mapped option's own effects run as usual,
 // then the meter is netted so its total change matches meterChange. A commitment may slip (seeded):
-// 15% when agreed, 35% when partial, adding 2-3 hours to the committed task.
+// 15% when agreed, 35% when partial, adding 2-3 hours to the committed task (1 on a sprint).
 export function applyVerdict(state, conv, verdict, transcript) {
   const ev = S.currentEvent(state);
   if (!ev || ev.id !== conv.eventId) throw new Error('That situation is not pending.');
@@ -214,12 +222,12 @@ export function applyVerdict(state, conv, verdict, transcript) {
   const task = state.tasks.find((t) => t.id === conv.commitTask);
   if (p && task) {
     const rng = makeRng(`${state.seed}:${conv.eventId}:slip`);
-    if (rng.next() < p) { slipHours = rng.next() < 0.5 ? 2 : 3; task.effort += slipHours; slipped = true; }
+    if (rng.next() < p) { slipHours = slipSize(state, rng); task.effort += slipHours; slipped = true; }
   }
   const record = {
     week: state.week, eventId: conv.eventId, title: S.say(state, ev.title), talkTo: who, outcome: verdict.outcome, rubric: verdict.rubric,
     total: rubricTotal(verdict.rubric), credit, choiceId, meter: conv.meter, change: conv.meter ? Math.round(read() - before) : null,
-    revealed: verdict.hidden_concern_revealed, hiddenConcern: conv.hidden_concern, commitments: verdict.commitments, slipped, slipHours, commitTask: conv.commitTask, meterAfter: read(),
+    revealed: verdict.hidden_concern_revealed, hiddenConcern: fill(state, conv.hidden_concern), commitments: verdict.commitments, slipped, slipHours, commitTask: conv.commitTask, meterAfter: read(),
     best: verdict.best_player_line, weakest: verdict.weakest_player_line, concept: verdict.concept, noEscalationPath: verdict.no_escalation_path,
     transcript: transcript.map((m) => ({ from: m.from, text: String(m.text).slice(0, 1200) })),
   };
